@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Sale</title>
+  <link rel="stylesheet" href="style.css">
+   <link rel="icon" type="image/x-icon" href="icons/sale.png" />
+  <style>
+    /* === Base Styles === */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: linear-gradient(135deg, #0b0f14, #1a2235); color: #e9eefc; line-height: 1.6; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+
+    /* === Hero === */
+    .car-sale-hero {
+      position: relative; height: 85vh;
+      background: url("images/showroom.jpg") center/cover no-repeat;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; color: #fff; padding: 0 1rem;
+    }
+    .car-sale-hero::after {
+      content: ""; position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%; background: rgba(10, 15, 30, 0.7);
+    }
+    .hero-text { position: relative; z-index: 2; max-width: 750px; animation: fadeUp 1s ease forwards; }
+    .hero-text h1 { font-size: 3rem; margin-bottom: 10 px; color: #7cd3ff; }
+    .hero-text p { font-size: 1.2rem; color: #e9eefc; margin-bottom: 25px; }
+    .hero-feature { z-index: 2; position: relative; margin-top: 1rem; }
+    .hero-feature img { width: 85%; max-width: 720px; border-radius: 1rem; box-shadow: 0 8px 25px rgba(0,0,0,0.5); animation: fadeUp 1.4s ease forwards; }
+
+    /* === Search + Filters === */
+    .search-filter { text-align: center; padding: 2.5rem 1rem; }
+    .search-box {
+      width: 60%; max-width: 600px; padding: 1rem; border-radius: 2rem;
+      border: none; font-size: 1rem; outline: none;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.2); margin-bottom: 1.5rem;
+    }
+    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+    .filters button {
+      padding: 0.7rem 1.4rem; border-radius: 2rem; border: 1px solid rgba(124,211,255,0.3);
+      background: linear-gradient(135deg, #1e293b, #0f172a); color: #e9eefc; font-weight: 500;
+      cursor: pointer; transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .filters button:hover { background: linear-gradient(135deg, #22d3ee, #3b82f6); transform: translateY(-3px); color: white; }
+
+    /* === Sections === */
+    section { padding: 3rem 6%; max-width: 1400px; margin: auto; }
+    section h2 { font-size: 2.4rem; text-align: center; color: #7cd3ff; margin-bottom: 0.8rem; animation: fadeUp 1s ease forwards; }
+    section p.section-subtitle { text-align: center; color: #cbd5e1; margin-bottom: 2rem; font-size: 1rem; }
+
+    /* === Car Grid (5 per row using manual padding) === */
+    .car-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin: 0 -0.5rem; /* compensate padding */
+    }
+    .car-card {
+      width: calc(20% - 0.8rem); /* exactly 5 cards per row */
+      margin: 0.4rem;
+      background: #0e1320; border-radius: 1rem; overflow: hidden;
+      box-shadow: 0 0 15px rgba(124, 211, 255, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex; flex-direction: column;
+      animation: fadeUp 1s ease forwards; opacity: 0;
+    }
+    .car-card img { width: 100%; height: auto; object-fit: cover; }
+    .car-card-content { padding: 1rem; flex: 1; }
+    .car-card h3 { color: #22d3ee; margin-bottom: 0.3rem; }
+    .car-card p { font-size: 0.95rem; color: #cbd5e1; margin-bottom: 0.5rem; }
+    .car-card .price { font-size: 1.1rem; font-weight: bold; color: #8b5cf6; margin-top: 0.8rem; }
+    .specs {
+      font-size: 0.85rem; margin-top: 0.5rem; background: rgba(124, 211, 255, 0.05);
+      border-radius: 0.5rem; padding: 0.5rem; display: none;
+    }
+    .car-card:hover .specs { display: block; }
+    .car-card button {
+      margin-top: 0.8rem; width: 100%; padding: 0.6rem;
+      background: linear-gradient(135deg, #3b82f6, #22d3ee); border: none; border-radius: 0.6rem;
+      color: white; font-size: 1rem; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .car-card button:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(34, 211, 238, 0.25); }
+    .car-card:hover { transform: translateY(-8px); box-shadow: 0 0 25px rgba(124, 211, 255, 0.2); }
+
+    /* === Animations === */
+    @keyframes fadeUp { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<!-- Navbar (unchanged) -->
+<nav id="navbar">
+  <div class="logo">Apex Autos</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="car-sale.html">Car Sale</a></li>
+    <li><a href="new-arrivals.html">New Arrivals</a></li>
+    <li><a href="premium-dealers.html">Premium Dealers</a></li>
+    <li><a href="car-news.html">Car News</a></li>
+    <li><a href="test-drive.html">Test Drive</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<header class="car-sale-hero">
+  <div class="hero-text">
+    <h1>Find Your Dream Car</h1>
+    <p>Browse futuristic electric, hybrid, luxury, and performance vehicles.</p>
+  </div>
+  <div class="hero-feature">
+    <img src="images/cars2.jpg" alt="Featured Car">
+  </div>
+</header>
+
+<!-- Search + Filters -->
+<section class="search-filter">
+  <input type="text" class="search-box" placeholder="Search for cars...">
+  <div class="filters">
+    <button>All</button>
+    <button>Electric</button>
+    <button>Hybrid</button>
+    <button>Sports</button>
+    <button>SUV</button>
+  </div>
+</section>
+
+<!-- Car Sections (example: Electric Cars) -->
+<section class="category">
+  <h2>⚡ Electric Cars</h2>
+  <p class="section-subtitle">Eco-friendly innovation with powerful performance.</p>
+  <div class="car-grid">
+    <div class="car-card"><img src="images/car1.jpg"><div class="car-card-content"><h3>Model X Electric</h3><p>Luxury SUV • Autopilot</p><div class="specs">500km • 670hp • 7 seats • AWD</div><p class="price">$80,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car2.jpg"><div class="car-card-content"><h3>EcoRide EV</h3><p>Compact City Car</p><div class="specs">400km • 300hp • 5 seats • Fast Charging</div><p class="price">$45,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car9.jpg"><div class="car-card-content"><h3>Neo EV Sedan</h3><p>Futuristic Family Car</p><div class="specs">600km • 450hp • 5 seats • AI Assist</div><p class="price">$65,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car11.jpg"><div class="car-card-content"><h3>Volt XR</h3><p>Electric Crossover</p><div class="specs">550km • 400hp • 5 seats • AWD</div><p class="price">$70,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car14.jpg"><div class="car-card-content"><h3>Nova EV</h3><p>City EV Sedan</p><div class="specs">450km • 350hp • 5 seats • Fast Charge</div><p class="price">$50,000</p><button>Buy Now</button></div></div>
+  </div>
+</section>
+
+<section class="category">
+  <h2>🌱 Hybrid Cars</h2>
+  <p class="section-subtitle">Efficiency meets flexibility for the modern driver.</p>
+  <div class="car-grid">
+    <div class="car-card"><img src="images/car3.jpg"><div class="car-card-content"><h3>Falcon Hybrid</h3><p>Smart Infotainment</p><div class="specs">700km • 400hp • 5 seats • Hybrid Engine</div><p class="price">$65,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car4.jpg"><div class="car-card-content"><h3>Zenith Hybrid</h3><p>Luxury Sedan</p><div class="specs">750km • 420hp • 5 seats • Hybrid Tech</div><p class="price">$72,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car11.jpg"><div class="car-card-content"><h3>Aero Hybrid Crossover</h3><p>Family Crossover</p><div class="specs">680km • 360hp • 5 seats • AWD Hybrid</div><p class="price">$58,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car15.jpg"><div class="car-card-content"><h3>EcoCruise Hybrid</h3><p>Compact Hatchback</p><div class="specs">600km • 280hp • 5 seats • Eco Mode</div><p class="price">$52,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car16.jpg"><div class="car-card-content"><h3>Hybrid Titan</h3><p>Luxury SUV</p><div class="specs">720km • 450hp • 7 seats • AWD Hybrid</div><p class="price">$80,000</p><button>Buy Now</button></div></div>
+  </div>
+</section>
+
+<section class="category">
+  <h2>🚀 Sports Cars</h2>
+  <p class="section-subtitle">Unmatched speed and style for thrill seekers.</p>
+  <div class="car-grid">
+    <div class="car-card"><img src="images/car5.jpg"><div class="car-card-content"><h3>Apex GT</h3><p>Track Beast</p><div class="specs">0-100: 3.2s • 710hp • 2 seats • Carbon Build</div><p class="price">$120,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car6.jpg"><div class="car-card-content"><h3>Velocity RS</h3><p>AI-Powered Racer</p><div class="specs">0-100: 2.9s • 800hp • 2 seats • Active Aero</div><p class="price">$150,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car12.jpg"><div class="car-card-content"><h3>Thunderbolt S</h3><p>Electric Sports Car</p><div class="specs">0-100: 2.7s • 750hp • 2 seats • EV Torque</div><p class="price">$140,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car17.jpg"><div class="car-card-content"><h3>Blaze R</h3><p>Convertible Racer</p><div class="specs">0-100: 3.0s • 680hp • 2 seats • Lightweight</div><p class="price">$130,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car18.jpg"><div class="car-card-content"><h3>Striker Z</h3><p>Hyper Coupe</p><div class="specs">0-100: 2.5s • 820hp • 2 seats • Carbon Fiber</div><p class="price">$180,000</p><button>Buy Now</button></div></div>
+  </div>
+</section>
+
+<section class="category">
+  <h2>🚙 SUVs</h2>
+  <p class="section-subtitle">Comfort, space, and power for your adventures.</p>
+  <div class="car-grid">
+    <div class="car-card"><img src="images/car7.jpg"><div class="car-card-content"><h3>Terra SUV</h3><p>Adventure Ready</p><div class="specs">7-Seater • 400hp • AWD • Panoramic Roof</div><p class="price">$95,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car8.jpg"><div class="car-card-content"><h3>Phoenix SUV</h3><p>Luxury Meets Power</p><div class="specs">Hybrid Engine • 500hp • 7 seats • Premium Interior</div><p class="price">$110,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car13.jpg"><div class="car-card-content"><h3>Titan X SUV</h3><p>Massive & Powerful</p><div class="specs">600hp • 7 seats • AWD • Smart Safety</div><p class="price">$125,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car19.jpg"><div class="car-card-content"><h3>Atlas SUV</h3><p>Off-Road Beast</p><div class="specs">5 Seats • 450hp • AWD • Roof Rack</div><p class="price">$98,000</p><button>Buy Now</button></div></div>
+    <div class="car-card"><img src="images/car20.jpg"><div class="car-card-content"><h3>Grand Voyager</h3><p>Family Luxury SUV</p><div class="specs">7 Seats • 480hp • AWD • Premium Interior</div><p class="price">$115,000</p><button>Buy Now</button></div></div>
+  </div>
+</section>
+
+
+<!-- Footer (unchanged) -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3 class="footer-title">Cars</h3>
+      <ul>
+        <li><a href="#">Electric Cars</a></li>
+        <li><a href="#">SUVs & Trucks</a></li>
+        <li><a href="#">Luxury Cars</a></li>
+        <li><a href="#">Sports Cars</a></li>
+        <li><a href="#">All Models</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h3 class="footer-title">Services</h3>
+      <ul>
+        <li><a href="#">Financing</a></li>
+        <li><a href="#">Insurance</a></li>
+        <li><a href="#">Test Drive Booking</a></li>
+        <li><a href="#">Maintenance & Repair</a></li>
+        <li><a href="#">Warranty</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h3 class="footer-title">Company</h3>
+      <ul>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-column updates">
+      <h3 class="footer-title">Updates</h3>
+      <div class="update-card">
+        <small>Version 3.0</small>
+        <p class="update-title">2025 Electric Models Released</p>
+        <p class="update-date">September 5, 2025</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Apex Autos • Sein Lae Lae Hlaine • All rights reserved</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

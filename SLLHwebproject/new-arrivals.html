@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Arrivals</title>
+  <link rel="stylesheet" href="style.css">
+   <link rel="icon" type="image/x-icon" href="icons/new.png" />
+  <style>
+    /* === Global Theme === */
+    :root {
+      --bg-dark: #0b0f14;
+      --bg-accent1: #0e1320;
+      --bg-accent2: #0b3b5a;
+      --text-main: #e9eefc;
+      --text-muted: #aab3c5;
+      --brand: #7cd3ff;
+      --accent: #8b5cf6;
+      --accent2: #22d3ee;
+    }
+
+    
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--text-main);
+
+  /* More dynamic animated gradient */
+  background: linear-gradient(-45deg, #0b0f14, #0e1320, #0b3b5a, #1a2a40, #151b30, #0f172a);
+  background-size: 600% 600%;
+  animation: gradientBG 10s ease infinite alternate;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 75%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 25%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+    /* === Hero Section === */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      min-height: 60vh;
+      padding: 40px 20px;
+      overflow: hidden;
+      }
+    .hero h1 {
+      font-size: clamp(32px, 4vw, 56px);
+      background: linear-gradient(90deg, #fff, var(--brand));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #eee;
+      max-width: 600px;
+    }
+
+     /* === Search Bar === */
+    .search-bar {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .search-bar input {
+      padding: 12px 20px;
+      width: 60%;
+      max-width: 500px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      color: #fff;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .search-bar input:focus {
+      border-color: var(--accent2);
+      box-shadow: 0 0 15px var(--accent2);
+    }
+
+    /* === Cars Grid === */
+    .cars-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      padding: 60px 8%;
+      background: linear-gradient(to right, var(--bg-accent1), var(--bg-dark));
+    }
+    @media (max-width: 1240px) {
+      .cars-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 1240px) {
+      .cars-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .car-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #ffffff22;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: scale(0.95);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .car-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .car-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .car-content {
+      padding: 20px;
+    }
+    .car-content h2 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: var(--brand);
+    }
+    .car-content p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-main);
+      opacity: 0.85;
+      margin-bottom: 12px;
+    }
+    .car-content .price {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--accent2);
+      margin-bottom: 15px;
+      display: block;
+    }
+    .view-details {
+      display: inline-block;
+      padding: 8px 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .view-details:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px #22d3ee55;
+    }
+
+    /* === Animations === */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* === Fade Up Animation === */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.car-card {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.car-card.show {
+  animation: fadeUp 0.8s ease forwards;
+}
+
+  </style>
+</head>
+<body>
+
+<!-- Navbar --> 
+<nav id="navbar">
+  <div class="logo">Apex Autos</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="car-sale.html">Car Sale</a></li>
+    <li><a href="new-arrivals.html">New Arrivals</a></li>
+    <li><a href="premium-dealers.html">Premium Dealers</a></li>
+    <li><a href="car-news.html">Car News</a></li>
+    <li><a href="test-drive.html">Test drive</a></li>
+        </ul>
+    </li>
+  </ul>
+</nav>
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>New Arrivals</h1>
+    <p>Discover the latest additions to our collection of premium vehicles.</p>
+  </section>
+
+     <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search cars by name or type...">
+  </div>
+
+  <!-- Cars Section (15 Cards) -->
+  <section class="cars-container">
+    <!-- Card 1 -->
+    <div class="car-card">
+      <img src="images/car1.jpg" alt="EV Sedan">
+      <div class="car-content">
+        <h2>Apex EV Sedan 2025</h2>
+        <p>Electric luxury sedan with 600km range and futuristic cockpit design.</p>
+        <span class="price">$58,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="car-card">
+      <img src="images/car2.jpg" alt="SUV">
+      <div class="car-content">
+        <h2>Apex SUV Pro</h2>
+        <p>Spacious and powerful SUV with hybrid technology and off-road features.</p>
+        <span class="price">$72,500</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="car-card">
+      <img src="images/car3.jpg" alt="Hypercar">
+      <div class="car-content">
+        <h2>Apex Hypercar X</h2>
+        <p>Track-ready hypercar with over 1200hp and advanced aerodynamics.</p>
+        <span class="price">$1,200,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="car-card">
+      <img src="images/car4.jpg" alt="Luxury Coupe">
+      <div class="car-content">
+        <h2>Apex Coupe Luxe</h2>
+        <p>Premium coupe blending luxury craftsmanship with sports performance.</p>
+        <span class="price">$95,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <!-- Card 5 -->
+    <div class="car-card">
+      <img src="images/car5.jpg" alt="Cybertruck">
+      <div class="car-content">
+        <h2>Apex CyberTruck</h2>
+        <p>All-electric truck designed for durability, performance, and innovation.</p>
+        <span class="price">$65,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <!-- Card 6 -->
+    <div class="car-card">
+      <img src="images/car8.jpg" alt="Compact EV">
+      <div class="car-content">
+        <h2>Apex City EV</h2>
+        <p>Compact electric hatchback perfect for urban driving and efficiency.</p>
+        <span class="price">$29,500</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <!-- Additional Cars (7–15) -->
+    <div class="car-card">
+      <img src="images/car9.jpg" alt="Sports Coupe">
+      <div class="car-content">
+        <h2>Apex Sport R</h2>
+        <p>High-performance coupe engineered for pure driving excitement.</p>
+        <span class="price">$87,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <div class="car-card">
+      <img src="images/car11.jpg" alt="Electric SUV">
+      <div class="car-content">
+        <h2>Apex E-SUV</h2>
+        <p>Fully electric SUV with spacious interior and fast charging support.</p>
+        <span class="price">$68,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <div class="car-card">
+      <img src="images/car12.jpg" alt="Luxury Sedan">
+      <div class="car-content">
+        <h2>Apex Executive</h2>
+        <p>Flagship luxury sedan offering unmatched comfort and tech.</p>
+        <span class="price">$110,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <div class="car-card">
+      <img src="images/car13.jpg" alt="Offroad Vehicle">
+      <div class="car-content">
+        <h2>Apex Terrain</h2>
+        <p>Ultimate off-road vehicle with rugged suspension and AWD.</p>
+        <span class="price">$79,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <div class="car-card">
+      <img src="images/car14.jpg" alt="Convertible">
+      <div class="car-content">
+        <h2>Apex Cabrio</h2>
+        <p>Stylish convertible for open-air luxury driving experiences.</p>
+        <span class="price">$92,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <div class="car-card">
+      <img src="images/car19.jpg" alt="Eco Compact">
+      <div class="car-content">
+        <h2>Apex EcoCompact</h2>
+        <p>Affordable eco-friendly compact designed for city mobility.</p>
+        <span class="price">$22,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <div class="car-card">
+      <img src="images/car16.jpg" alt="Crossover">
+      <div class="car-content">
+        <h2>Apex Cross</h2>
+        <p>Modern crossover with family comfort and smart safety systems.</p>
+        <span class="price">$55,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <div class="car-card">
+      <img src="images/car17.jpg" alt="Minivan">
+      <div class="car-content">
+        <h2>Apex Family Van</h2>
+        <p>Spacious minivan designed for family travel and long trips.</p>
+        <span class="price">$45,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+    <div class="car-card">
+      <img src="images/car18.jpg" alt="Coupe EV">
+      <div class="car-content">
+        <h2>Apex EV Coupe</h2>
+        <p>Electric coupe combining sporty handling with eco-efficiency.</p>
+        <span class="price">$74,000</span>
+        <a href="#" class="view-details">View Details</a>
+      </div>
+    </div>
+  </section>
+  
+<script>
+  const cards = document.querySelectorAll('.car-card');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('show');
+        }, index * 200); // stagger effect (200ms per card)
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3 class="footer-title cars">Cars</h3>
+        <ul>
+          <li><a href="#">Electric Cars</a></li>
+          <li><a href="#">SUVs & Trucks</a></li>
+          <li><a href="#">Luxury Cars</a></li>
+          <li><a href="#">Sports Cars</a></li>
+          <li><a href="#">All Models</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title services">Services</h3>
+        <ul>
+          <li><a href="#">Financing</a></li>
+          <li><a href="#">Insurance</a></li>
+          <li><a href="#">Test Drive Booking</a></li>
+          <li><a href="#">Maintenance & Repair</a></li>
+          <li><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title company">Company</h3>
+        <ul>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-column updates">
+        <h3 class="footer-title">Updates</h3>
+        <div class="update-card">
+          <small>Version 3.0</small>
+          <p class="update-title">2025 Electric Models Released</p>
+          <p class="update-date">September 5, 2025</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Apex Autos • Sein Lae Lae Hlaine • All rights reserved</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+</body>
+</html>

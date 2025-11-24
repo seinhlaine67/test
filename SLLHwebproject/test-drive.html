@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Purchase & Test Drive Form</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="icons/test.png" />
+  <style>
+    /* === Global Theme === */
+    :root {
+      --bg-dark: #0b0f14;
+      --bg-accent1: #0e1320;
+      --bg-accent2: #0b3b5a;
+      --text-main: #e9eefc;
+      --text-muted: #aab3c5;
+      --brand: #7cd3ff;
+      --accent: #8b5cf6;
+      --accent2: #22d3ee;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(1200px 700px at 80% -20%, var(--bg-accent2) 0%, transparent 60%),
+                  radial-gradient(900px 500px at 10% 120%, var(--bg-accent2) 0%, transparent 60%),
+                  var(--bg-dark);
+      color: var(--text-main);
+      scroll-behavior: smooth;
+    }
+
+    /* === Intro Section === */
+.form-intro {
+  max-width: 950px;
+  margin: 3rem auto 2rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.form-intro h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 1rem;
+}
+
+.form-intro p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.form-intro .brand {
+  color: var(--accent2);
+  font-weight: 600;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.highlight-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--bg-accent2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(124, 211, 255, 0.15);
+}
+
+.highlight-card h3 {
+  color: var(--accent2);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.highlight-card p {
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.typing {
+  width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #7cd3ff;
+  font-size: 2rem;
+  text-align: center;  /* center heading */
+  margin-bottom: 2rem; /* space between heading & form */
+  animation: typing 4s steps(30, end), blink 0.8s infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+
+
+    /* === Form Page Styling === */
+    form {
+      max-width: 750px;
+      margin: 3rem auto;
+      padding: 2.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 1rem;
+      box-shadow: 0 0 25px rgba(124, 211, 255, 0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Form Title */
+    form h2 {
+      margin-bottom: 2rem;
+      font-size: 1.8rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--brand);
+    }
+
+    /* Fieldset and Legends */
+    fieldset {
+      border: 1px solid var(--bg-accent2);
+      border-radius: 0.8rem;
+      margin-bottom: 2rem;
+      padding: 1.5rem 1.8rem;
+      background: var(--bg-dark);
+    }
+
+    legend {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent2);
+      padding: 0 0.5rem;
+    }
+
+    /* Labels */
+    label {
+      display: block;
+      margin: 1rem 0 0.4rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Inputs, Selects, Textareas */
+    input, select, textarea {
+      width: 100%;
+      padding: 0.9rem 0.1rem;
+      border: 1px solid var(--bg-accent2);
+      border-radius: 0.6rem;
+      background: var(--bg-accent1);
+      color: var(--text-main);
+      font-size: 1rem;
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border: 1px solid var(--accent2);
+      box-shadow: 0 0 8px var(--accent2);
+      outline: none;
+    }
+
+    /* Checkbox and inline labels */
+    input[type="checkbox"] {
+      width: auto;
+      margin-right: 0.5rem;
+      accent-color: var(--accent2);
+    }
+
+    /* Button */
+    form button {
+      display: inline-block;
+      width: 100%;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: none;
+      border-radius: 0.8rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    form button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      form {
+        padding: 1.5rem;
+      }
+
+      fieldset {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar --> 
+<nav id="navbar">
+  <div class="logo">Apex Autos</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="car-sale.html">Car Sale</a></li>
+    <li><a href="new-arrivals.html">New Arrivals</a></li>
+    <li><a href="premium-dealers.html">Premium Dealers</a></li>
+    <li><a href="car-news.html">Car News</a></li>
+    <li><a href="test-drive.html">Test Drive</a></li>
+        </ul>
+    </li>
+  </ul>
+</nav>
+
+  <!-- Intro Section -->
+  <section class="form-intro">
+    <div class="intro-container">
+      <h1 class="typing">You are in control of your life!</h1>
+      <h1>Book Your Dream Car Today</h1>
+
+      <p>
+        At <span class="brand">Apex Autos</span>, we make it easy for you to 
+        <strong>purchase your ideal car</strong> and schedule a 
+        <strong>test drive</strong> at your convenience.  
+      </p>
+      <p>
+        Whether you’re interested in our latest electric models, luxury cars, or SUVs, 
+        just fill out the form below and our team will get back to you with a 
+        personalized offer and appointment.
+      </p>
+
+      <div class="highlights">
+        <div class="highlight-card">
+          <h3>🚗 Wide Selection</h3>
+          <p>Choose from sedans, SUVs, luxury cars, and electrics.</p>
+        </div>
+        <div class="highlight-card">
+          <h3>💳 Flexible Financing</h3>
+          <p>Tailored payment options including loans, leasing, and trade-ins.</p>
+        </div>
+        <div class="highlight-card">
+          <h3>🛠 Expert Service</h3>
+          <p>Enjoy full support with insurance, warranty, and after-sales service.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <form action="submit-form.php" method="POST">
+    <h2>Car Purchase & Test Drive Request Form</h2>
+
+    <!-- === Personal Info === -->
+    <fieldset>
+      <legend>Personal Information</legend>
+
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" placeholder="John Doe" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="example@email.com" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="+95 9-xxx-xxx-xxx" required>
+
+      <label for="address">Home Address</label>
+      <textarea id="address" name="address" rows="3" placeholder="Street, City, State, ZIP"></textarea>
+    </fieldset>
+
+    <!-- === Car Selection === -->
+    <fieldset>
+      <legend>Car Selection</legend>
+
+      <label for="model">Car Model</label>
+      <select id="model" name="model" required>
+        <option value="">-- Select a Model --</option>
+        <option value="sedan">Sedan</option>
+        <option value="suv">SUV</option>
+        <option value="hatchback">Hatchback</option>
+        <option value="electric">Electric</option>
+        <option value="luxury">Luxury</option>
+      </select>
+
+      <label for="year">Preferred Year</label>
+      <input type="number" id="year" name="year" placeholder="2025" min="2015" max="2026" required>
+
+      <label for="trim">Trim / Variant</label>
+      <input type="text" id="trim" name="trim" placeholder="Example: Sport, Premium, Base">
+
+      <label for="color">Preferred Color</label>
+      <input type="text" id="color" name="color" placeholder="e.g., Black, White, Metallic Blue">
+
+      <label for="transmission">Transmission</label>
+      <select id="transmission" name="transmission">
+        <option value="">-- Select --</option>
+        <option value="automatic">Automatic</option>
+        <option value="manual">Manual</option>
+        <option value="semi-auto">Semi-Automatic</option>
+      </select>
+
+      <label for="fuel">Fuel Type</label>
+      <select id="fuel" name="fuel">
+        <option value="">-- Select --</option>
+        <option value="petrol">Petrol</option>
+        <option value="diesel">Diesel</option>
+        <option value="hybrid">Hybrid</option>
+        <option value="electric">Electric</option>
+      </select>
+    </fieldset>
+
+    <!-- === Finance Options === -->
+    <fieldset>
+      <legend>Finance & Trade-in</legend>
+
+      <label for="payment">Preferred Payment Method</label>
+      <select id="payment" name="payment">
+        <option value="">-- Select --</option>
+        <option value="cash">Cash</option>
+        <option value="loan">Loan / Financing</option>
+        <option value="lease">Lease</option>
+      </select>
+
+      <label for="budget">Budget Range (USD)</label>
+      <input type="text" id="budget" name="budget" placeholder="e.g., 20,000 - 30,000">
+
+      <label for="tradein">Do you have a car to trade in?</label>
+      <select id="tradein" name="tradein">
+        <option value="">-- Select --</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <label for="tradein-details">Trade-in Details (if yes)</label>
+      <textarea id="tradein-details" name="tradein-details" rows="3" placeholder="Year, Make, Model, Condition"></textarea>
+    </fieldset>
+
+    <!-- === Test Drive === -->
+    <fieldset>
+      <legend>Test Drive Booking</legend>
+
+      <label for="testdate">Preferred Date</label>
+      <input type="date" id="testdate" name="testdate">
+
+      <label for="testtime">Preferred Time</label>
+      <input type="time" id="testtime" name="testtime">
+
+      <label for="location">Preferred Location</label>
+      <input type="text" id="location" name="location" placeholder="Showroom branch or address">
+    </fieldset>
+
+    <!-- === Additional Info === -->
+    <fieldset>
+      <legend>Additional Information</legend>
+
+      <label for="notes">Special Requests / Notes</label>
+      <textarea id="notes" name="notes" rows="4" placeholder="Any additional requests or requirements?"></textarea>
+
+      <label>
+        <input type="checkbox" name="subscribe"> Subscribe to our newsletter for offers & updates
+      </label>
+    </fieldset>
+
+    <!-- === Agreement & Submit === -->
+    <fieldset>
+      <legend>Agreement</legend>
+      <label>
+        <input type="checkbox" name="terms" required> I agree to the terms and conditions
+      </label>
+    </fieldset>
+
+    <button type="submit">Submit Request</button>
+  </form>
+
+   <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3 class="footer-title cars">Cars</h3>
+        <ul>
+          <li><a href="#">Electric Cars</a></li>
+          <li><a href="#">SUVs & Trucks</a></li>
+          <li><a href="#">Luxury Cars</a></li>
+          <li><a href="#">Sports Cars</a></li>
+          <li><a href="#">All Models</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title services">Services</h3>
+        <ul>
+          <li><a href="#">Financing</a></li>
+          <li><a href="#">Insurance</a></li>
+          <li><a href="#">Test Drive Booking</a></li>
+          <li><a href="#">Maintenance & Repair</a></li>
+          <li><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title company">Company</h3>
+        <ul>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-column updates">
+        <h3 class="footer-title">Updates</h3>
+        <div class="update-card">
+          <small>Version 3.0</small>
+          <p class="update-title">2025 Electric Models Released</p>
+          <p class="update-date">September 5, 2025</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Apex Autos • Sein Lae Lae Hlaine • All rights reserved</p>
+    </div>
+  </footer>
+
+</body>
+</html>

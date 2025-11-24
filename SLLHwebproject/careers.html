@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers - Apex Autos</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/x-icon" href="icons/career.png" />
+  <style>
+    :root {
+      --bg-dark: #0b0f14;
+      --bg-accent: #101624;
+      --gradient: linear-gradient(120deg, #0b3b5a, #8b5cf6, #22d3ee);
+      --text-main: #e9eefc;
+      --text-muted: #aab3c5;
+      --brand: #7cd3ff;
+      --accent2: #22d3ee;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    h1,h2,h3 { margin: 0 0 15px; }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+        /* Hero */
+    .hero {
+      background: url("images/career-hero.jpg") no-repeat center/cover;
+      position: relative;
+      text-align: center;
+      padding: 120px 20px;
+      color: white;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s forwards 0.3s;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      background: linear-gradient(90deg, #fff, var(--brand));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .hero p { font-size: 1.2rem; margin-bottom: 30px; }
+
+    /* Sections */
+    section { padding: 60px 8%; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2rem;
+      color: var(--brand);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Job Listings */
+    .job-listing {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid #ffffff22;
+      border-radius: 10px;
+      padding: 20px 25px;
+      margin-bottom: 20px;
+      transition: transform 0.3s;
+    }
+    .job-listing:hover { transform: translateY(-5px); }
+    .job-listing h3 { color: var(--accent2); margin-bottom: 10px; }
+    .job-listing p { color: var(--text-muted); margin-bottom: 8px; }
+    .apply-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 6px;
+      background: var(--gradient);
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.3s;
+    }
+    .apply-btn:hover { transform: scale(1.05); }
+
+    /* Testimonials */
+    .testimonials {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+    .testimonials blockquote {
+      flex: 0 0 300px;
+      background: rgba(255,255,255,0.05);
+      border-left: 3px solid var(--accent2);
+      padding: 20px;
+      border-radius: 6px;
+      color: var(--text-main);
+    }
+    .testimonials blockquote footer {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Benefits */
+    .benefits ul { list-style: disc inside; }
+    .benefits li { margin-bottom: 8px; }
+
+    /* FAQ */
+    .faq ul { list-style: none; padding: 0; }
+    .faq li { margin-bottom: 12px; }
+    .faq strong { color: var(--accent2); }
+
+    /* Application Form */
+    .contact-form {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(255,255,255,0.05);
+      padding: 60px;
+      border-radius: 10px;
+    }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #111;
+      color: #fff;
+    }
+    .contact-form button {
+      width: 100%;
+      padding: 10px;
+      background: var(--gradient);
+      border: none;
+      border-radius:6px;
+      color:white;
+      cursor:pointer;
+    }
+
+    
+    /* Responsive */
+    @media (max-width: 768px) { nav ul { flex-direction: column; gap: 10px; } }
+  </style>
+</head>
+<body>
+
+ <!-- Navbar --> 
+<nav id="navbar">
+  <div class="logo">Apex Autos</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="car-sale.html">Car Sale</a></li>
+    <li><a href="new-arrivals.html">New Arrivals</a></li>
+    <li><a href="premium-dealers.html">Premium Dealers</a></li>
+    <li><a href="car-news.html">Car News</a></li>
+    <li><a href="test-drive.html">Test drive</a></li>
+        </ul>
+    </li>
+  </ul>
+</nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Join the Apex Autos Team</h1>
+      <p>Be part of a leading luxury and electric car company. Build your career with us and accelerate your future.</p>
+    </div>
+  </section>
+
+  <!-- Current Openings -->
+  <section>
+    <h2 class="section-title">Current Openings</h2>
+
+    <div class="job-listing">
+      <h3>Sales Executive – Luxury Vehicles</h3>
+      <p><strong>Location:</strong> Yangon, South Dagon Branch</p>
+      <p><strong>Experience:</strong> 2+ years in automotive sales</p>
+      <p><strong>Responsibilities:</strong> Assist clients, manage leads, close sales, coordinate test drives.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-listing">
+      <h3>Service Technician – Electric Cars</h3>
+      <p><strong>Location:</strong> Yangon Workshop</p>
+      <p><strong>Experience:</strong> 3+ years in EV maintenance</p>
+      <p><strong>Responsibilities:</strong> Diagnose, maintain, and repair electric vehicles, ensure quality service.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-listing">
+      <h3>Marketing & Events Coordinator</h3>
+      <p><strong>Location:</strong> Headquarters</p>
+      <p><strong>Experience:</strong> 2+ years in marketing or event management</p>
+      <p><strong>Responsibilities:</strong> Plan campaigns, manage events, promote new models, and engage customers.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+  </section>
+
+  <!-- Employee Testimonials -->
+  <section>
+    <h2 class="section-title">Employee Testimonials</h2>
+    <div class="testimonials">
+      <blockquote>
+        <p>"Apex Autos is an incredible place to grow. Every day is a new opportunity to learn and excel."</p>
+        <footer>- Aung Min, Sales Executive</footer>
+      </blockquote>
+      <blockquote>
+        <p>"Working with cutting-edge electric vehicles has given me unmatched experience in my career."</p>
+        <footer>- Thida Kyaw, EV Technician</footer>
+      </blockquote>
+      <blockquote>
+        <p>"The team culture is supportive and innovative, making every project exciting."</p>
+        <footer>- Htet Hlaing, Marketing Coordinator</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section>
+    <h2 class="section-title">Benefits & Perks</h2>
+    <div class="benefits">
+      <ul>
+        <li>Competitive salaries and performance bonuses</li>
+        <li>Comprehensive health and wellness programs</li>
+        <li>Professional development & training opportunities</li>
+        <li>Access to luxury and electric car events</li>
+        <li>Flexible working hours and hybrid options</li>
+        <li>Collaborative and innovative team environment</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <h2 class="section-title">FAQ</h2>
+    <div class="faq">
+      <ul>
+        <li><strong>Q:</strong> What is the hiring process?<br><strong>A:</strong> Submit application → Phone interview → On-site interview → Offer.</li>
+        <li><strong>Q:</strong> Do I need prior automotive experience?<br><strong>A:</strong> Some positions require experience; others offer training.</li>
+        <li><strong>Q:</strong> Can I apply for multiple positions?<br><strong>A:</strong> Yes, tailor your application for each role.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Quick Application Form -->
+  <section>
+    <h2 class="section-title">Quick Application</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <select required>
+        <option value="">Select Position</option>
+        <option value="sales">Sales Executive</option>
+        <option value="technician">Service Technician</option>
+        <option value="marketing">Marketing Coordinator</option>
+      </select>
+      <textarea rows="4" placeholder="Your message / CV link"></textarea>
+      <button type="submit">Submit Application</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3 class="footer-title cars">Cars</h3>
+        <ul>
+          <li><a href="#">Electric Cars</a></li>
+          <li><a href="#">SUVs & Trucks</a></li>
+          <li><a href="#">Luxury Cars</a></li>
+          <li><a href="#">Sports Cars</a></li>
+          <li><a href="#">All Models</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title services">Services</h3>
+        <ul>
+          <li><a href="#">Financing</a></li>
+          <li><a href="#">Insurance</a></li>
+          <li><a href="#">Test Drive Booking</a></li>
+          <li><a href="#">Maintenance & Repair</a></li>
+          <li><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title company">Company</h3>
+        <ul>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-column updates">
+        <h3 class="footer-title">Updates</h3>
+        <div class="update-card">
+          <small>Version 3.0</small>
+          <p class="update-title">2025 Electric Models Released</p>
+          <p class="update-date">September 5, 2025</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Apex Autos • Sein Lae Lae Hlaine • All rights reserved</p>
+    </div>
+  </footer>
+
+</body>
+</html>

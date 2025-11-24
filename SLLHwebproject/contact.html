@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/x-icon" href="icons/contact.png" />
+<style>
+  /* === Global Theme === */
+  :root {
+    --bg-dark: #0b0f14;
+    --bg-card: rgba(14,19,32,0.95);
+    --text-main: #e9eefc;
+    --text-muted: #aab3c5;
+    --brand: #7cd3ff;
+    --accent: #8b5cf6;
+    --accent2: #22d3ee;
+    --gradient-animation: linear-gradient(270deg, #7cd3ff, #8b5cf6, #22d3ee, #0b0f14);
+  }
+
+  body {
+    margin: 0;
+    font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { color: var(--accent); }
+
+  
+
+  /* Gradient Circles */
+  .gradient-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.25;
+    animation: float 15s infinite alternate ease-in-out;
+    z-index: 0;
+  }
+  .circle1 { width: 350px; height: 350px; background: linear-gradient(135deg, #7cd3ff, #8b5cf6); top: -150px; left: -150px; }
+  .circle2 { width: 450px; height: 450px; background: linear-gradient(135deg, #22d3ee, #0b0f14); bottom: -200px; right: -200px; }
+
+  @keyframes float {
+    0% { transform: translateY(0) translateX(0); }
+    100% { transform: translateY(40px) translateX(40px); }
+  }
+
+  /* Page Container */
+  .contact-container {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Card Styles */
+  .card {
+    flex: 1 1 500px;
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 30px rgba(124, 211, 255, 0.15);
+  }
+
+  .card h2, .card h3 { color: var(--brand); margin-bottom: 1rem; }
+
+  /* Form Styles */
+  form label { display: block; margin: 0.8rem 0 0.3rem; color: var(--text-muted); }
+  form input, form textarea, form select {
+    width: 100%; padding: 0.7rem; border: 1px solid rgba(124,211,255,0.2);
+    border-radius: 0.5rem; background: rgba(255,255,255,0.05); color: var(--text-main);
+    font-size: 0.95rem; transition: border 0.3s, box-shadow 0.3s;
+  }
+  form input:focus, form textarea:focus, form select:focus {
+    border: 1px solid var(--accent2);
+    box-shadow: 0 0 6px var(--accent2);
+    outline: none;
+  }
+  textarea { resize: vertical; min-height: 120px; }
+
+  fieldset { border: none; margin: 1rem 0; padding: 0; }
+  input[type="radio"] { margin-right: 0.5rem; accent-color: var(--accent2); }
+
+  button {
+    margin-top: 1rem; width: 100%; padding: 0.9rem;
+    border: none; border-radius: 0.6rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: transform 0.25s, box-shadow 0.25s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(139,92,246,0.35); }
+
+  /* Branch Tabs */
+  .tabs { display: flex; gap: 1rem; margin-bottom: 1rem; }
+  .tab-btn { padding: 0.5rem 1rem; border: none; border-radius: 0.6rem; background: rgba(124,211,255,0.1); color: var(--text-main); cursor: pointer; transition: 0.3s; }
+  .tab-btn.active, .tab-btn:hover { background: var(--accent2); color: white; }
+
+  .map-container iframe { width: 100%; height: 250px; border: 0; border-radius: 0.6rem; }
+
+  /* FAQ */
+  .faq p { margin: 0.5rem 0; color: var(--text-muted); }
+
+  /* Social Icons */
+  .social-icons { display: flex; gap: 1rem; margin-top: 1rem; }
+  .social-icons a { width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; background: rgba(124,211,255,0.1); border-radius: 50%; color: var(--text-main); font-size: 1.2rem; }
+  .social-icons a:hover { background: var(--accent2); }
+
+  /* Testimonials */
+  .testimonial { background: rgba(11,15,20,0.6); padding: 1rem; border-radius: 0.6rem; margin-bottom: 1rem; }
+  .testimonial p { font-style: italic; color: var(--text-muted); }
+
+  /* Footer */
+  footer { background: var(--bg-dark); padding: 2rem; text-align: center; color: var(--text-muted); margin-top: 3rem; }
+
+  /* Responsive */
+  @media (max-width: 900px) { .contact-container { flex-direction: column; } }
+
+</style>
+</head>
+<body>
+
+  <!-- Gradient Circles -->
+  <div class="gradient-circle circle1"></div>
+  <div class="gradient-circle circle2"></div>
+
+  <!-- Navbar --> 
+<nav id="navbar">
+  <div class="logo">Apex Autos</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="car-sale.html">Car Sale</a></li>
+    <li><a href="new-arrivals.html">New Arrivals</a></li>
+    <li><a href="premium-dealers.html">Premium Dealers</a></li>
+    <li><a href="car-news.html">Car News</a></li>
+    <li><a href="test-drive.html">Test drive</a></li>
+        </ul>
+    </li>
+  </ul>
+</nav>
+
+
+  <!-- Main Container -->
+  <div class="contact-container">
+
+    <!-- Contact Form -->
+    <div class="card">
+      <h2>Send Us a Message</h2>
+      <form action="submit-contact.php" method="POST">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="John Doe" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+95 9-xxx-xxx-xxx">
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="Reason for contact">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+
+        <fieldset>
+          <legend>Preferred Contact Method</legend>
+          <label><input type="radio" name="contact_method" value="email" checked> Email</label>
+          <label><input type="radio" name="contact_method" value="phone"> Phone</label>
+        </fieldset>
+
+        <button type="submit">Send Message</button>
+      </form>
+
+      <!-- Testimonials -->
+      <div class="testimonials">
+        <h3>Customer Feedback</h3>
+        <div class="testimonial"><p>"Excellent service and amazing cars. Highly recommended!" – Aung Lwin</p></div>
+        <div class="testimonial"><p>"The staff helped me find the perfect SUV. Great experience!" – Thandar H.</p></div>
+      </div>
+    </div>
+
+    <!-- Contact Details + Map -->
+    <div class="card">
+      <h3>Contact Information</h3>
+      <p><strong>Phone:</strong> +95 9-260 356 262</p>
+      <p><strong>Email:</strong> contact@apexautos.com</p>
+
+      <h3>Our Branches</h3>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openMap(event,'north')">North Dagon</button>
+        <button class="tab-btn" onclick="openMap(event,'south')">South Dagon</button>
+      </div>
+
+      <div id="north" class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3819.123456789!2d96.1707!3d16.8409!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c194f1abcd1234%3A0xabcdef123456789!2sNorth+Dagon,+Yangon,+Myanmar!5e0!3m2!1sen!2sus!4v1690000000000" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+      <div id="south" class="map-container" style="display:none;">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3819.56789!2d96.1500!3d16.8200!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c194f1efgh5678%3A0xabcdef987654321!2sSouth+Dagon,+Yangon,+Myanmar!5e0!3m2!1sen!2sus!4v1690000000000" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq">
+        <h3>FAQ</h3>
+        <p><strong>Q:</strong> How do I book a test drive?</p>
+        <p><strong>A:</strong> Fill out the inquiry form and select "Preferred Contact Method: Phone".</p>
+        <p><strong>Q:</strong> Can I trade in my old car?</p>
+        <p><strong>A:</strong> Yes, include your vehicle details in the message.</p>
+      </div>
+
+      <!-- Social Icons -->
+      <div class="social-icons">
+        <a href="#" title="Facebook">F</a>
+        <a href="#" title="Instagram">I</a>
+        <a href="#" title="LinkedIn">L</a>
+        <a href="#" title="YouTube">Y</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3 class="footer-title cars">Cars</h3>
+        <ul>
+          <li><a href="#">Electric Cars</a></li>
+          <li><a href="#">SUVs & Trucks</a></li>
+          <li><a href="#">Luxury Cars</a></li>
+          <li><a href="#">Sports Cars</a></li>
+          <li><a href="#">All Models</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title services">Services</h3>
+        <ul>
+          <li><a href="#">Financing</a></li>
+          <li><a href="#">Insurance</a></li>
+          <li><a href="#">Test Drive Booking</a></li>
+          <li><a href="#">Maintenance & Repair</a></li>
+          <li><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title company">Company</h3>
+        <ul>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-column updates">
+        <h3 class="footer-title">Updates</h3>
+        <div class="update-card">
+          <small>Version 3.0</small>
+          <p class="update-title">2025 Electric Models Released</p>
+          <p class="update-date">September 5, 2025</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Apex Autos • Sein Lae Lae Hlaine • All rights reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    function openMap(evt, branch) {
+      var i, tabcontent, tabbtns;
+      tabcontent = document.getElementsByClassName("map-container");
+      for (i = 0; i < tabcontent.length; i++) { tabcontent[i].style.display = "none"; }
+      tabbtns = document.getElementsByClassName("tab-btn");
+      for (i = 0; i < tabbtns.length; i++) { tabbtns[i].className = tabbtns[i].className.replace(" active", ""); }
+      document.getElementById(branch).style.display = "block";
+      evt.currentTarget.className += " active";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Dealers - Apex Autos</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="icons/deal.png" />
+  <style>
+    /* === Theme === */
+    :root {
+      --bg-dark: #0b0f14;
+      --bg-accent: #101624;
+      --gradient: linear-gradient(120deg, #0b3b5a, #8b5cf6, #22d3ee);
+      --text-main: #e9eefc;
+      --text-muted: #aab3c5;
+      --brand: #7cd3ff;
+      --accent2: #22d3ee;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { margin: 0 0 15px; }
+
+      /* Hero */
+    .hero {
+      background: url("images/car1.jpg") no-repeat center/cover;
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+      color: white;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: auto;
+    }
+    .hero img {
+      width: 120px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      border: 3px solid var(--accent2);
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      background: linear-gradient(90deg, #fff, var(--brand));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { font-size: 1.1rem; margin-bottom: 20px; }
+    .cta-btn {
+      padding: 12px 24px;
+      background: var(--gradient);
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .cta-btn:hover { transform: scale(1.05); }
+
+    /* Sections */
+    section { padding: 60px 8%; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2rem;
+      color: var(--brand);
+    }
+
+    /* Dealer Profile */
+    .dealer-profile {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+    }
+    .dealer-profile p { margin-bottom: 12px; }
+    .map iframe {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    /* Cars */
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .car-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      border: 1px solid #ffffff22;
+      overflow: hidden;
+    }
+    .car-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .car-card .info { padding: 15px; }
+    .car-card h3 { color: var(--accent2); }
+    .car-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .service-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 20px;
+      transition: transform 0.3s;
+    }
+    .service-box:hover { transform: translateY(-5px); }
+
+    /* Contact */
+    .contact-form {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(255,255,255,0.05);
+      padding: 50px;
+      border-radius: 10px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #111;
+      color: #fff;
+    }
+    .contact-form button { width: 100%; align-content: center;}
+
+    /* Footer */
+    footer {
+      background: var(--bg-accent);
+      padding: 40px 8% 20px;
+      margin-top: 40px;
+    }
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .footer-title { margin-bottom: 10px; color: var(--brand); }
+    .footer-column ul { list-style: none; padding: 0; }
+    .footer-column a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .footer-column a:hover { color: var(--accent2); }
+    .footer-bottom {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Fade Up Animation */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s forwards;
+  animation-delay: 0.2s; /* optional delay */
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  </style>
+</head>
+<body>
+
+ <!-- Navbar --> 
+<nav id="navbar">
+  <div class="logo">Apex Autos</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="car-sale.html">Car Sale</a></li>
+    <li><a href="new-arrivals.html">New Arrivals</a></li>
+    <li><a href="premium-dealers.html">Premium Dealers</a></li>
+    <li><a href="car-news.html">Car News</a></li>
+    <li><a href="test-drive.html">Test drive</a></li>
+        </ul>
+    </li>
+  </ul>
+</nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+  <img src="images/carr.jpg" alt="Dealer Logo" class="fade-up" style="animation-delay:0.2s" />
+  <h1 class="fade-up" style="animation-delay:0.4s">Elite Motors – Premium Dealers</h1>
+  <p class="fade-up" style="animation-delay:0.6s">
+    Trusted Luxury Car Experts Since 1998. Delivering excellence in every drive.
+  </p>
+  <a href="test-drive.html" class="cta-btn fade-up" style="animation-delay:0.8s">
+  Book Appointment
+</a>
+</div>
+
+  </section>
+
+  <!-- Dealer Profile -->
+  <section>
+    <h2 class="section-title">Dealer Profile</h2>
+    <div class="dealer-profile">
+      <div>
+        <p><strong>Years in Business:</strong> 27 years of excellence serving luxury enthusiasts worldwide.</p>
+        <p><strong>Locations:</strong> Yangon (South Dagon Branch), New York, Los Angeles, London, Dubai.</p>
+        <p><strong>Business Hours:</strong> Mon–Sat (9am – 7pm), Sun (Closed).</p>
+        <p><strong>Customer Ratings:</strong> ★★★★★ (4.9/5 from 3,200+ reviews)</p>
+        <p><strong>Specialties:</strong> Luxury imports, electric supercars, exclusive test drive events, corporate fleet sales.</p>
+        <p><strong>Contact:</strong> +95 9 123 456 789 • elite@apexautos.com</p>
+      </div>
+      <div class="map">
+        <!-- Google Maps Embed: South Dagon -->
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3818.539508238444!2d96.21403641535094!3d16.81287962344515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c19509c35f92b3%3A0x9b8c53f9f2eacb99!2sSouth%20Dagon%20Township%2C%20Yangon!5e0!3m2!1sen!2smm!4v1693987654321"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Inventory -->
+  <section>
+    <h2 class="section-title">Featured Inventory</h2>
+    <div class="cars-grid">
+      <div class="car-card">
+        <img src="images/car7.jpg" alt="BMW M8 Competition">
+        <div class="info">
+          <h3>BMW M8 Competition</h3>
+          <p>Luxury coupe with 617hp twin-turbo V8. Price: $140,000</p>
+        </div>
+      </div>
+      <div class="car-card">
+        <img src="images/car8.jpg" alt="Mercedes G63 AMG">
+        <div class="info">
+          <h3>Mercedes G63 AMG</h3>
+          <p>Iconic SUV blending luxury & power. Price: $180,000</p>
+        </div>
+      </div>
+      <div class="car-card">
+        <img src="images/car9.jpg" alt="Tesla Model X Plaid">
+        <div class="info">
+          <h3>Tesla Model X Plaid</h3>
+          <p>All-electric SUV with falcon-wing doors. Price: $135,000</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:30px;">
+      <button class="cta-btn">View All Cars</button>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section>
+    <h2 class="section-title">Services Offered</h2>
+    <div class="services">
+      <div class="service-box"><h3>Financing & Leasing</h3><p>Flexible plans tailored to your lifestyle with 0% APR offers.</p></div>
+      <div class="service-box"><h3>Certified Pre-Owned</h3><p>Thoroughly inspected luxury vehicles with extended warranties.</p></div>
+      <div class="service-box"><h3>After-Sales Support</h3><p>Exclusive maintenance programs and 24/7 concierge service.</p></div>
+      <div class="service-box"><h3>Trade-In Program</h3><p>Competitive pricing on your old car with hassle-free exchange.</p></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section>
+    <h2 class="section-title">Contact Us</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <input type="text" placeholder="Car Interest (e.g. BMW M8)" required>
+      <textarea rows="4" placeholder="Message"></textarea>
+      <button type="submit" class="cta-btn">Send Inquiry</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3 class="footer-title">Cars</h3>
+        <ul>
+          <li><a href="#">Electric Cars</a></li>
+          <li><a href="#">SUVs & Trucks</a></li>
+          <li><a href="#">Luxury Cars</a></li>
+          <li><a href="#">Sports Cars</a></li>
+          <li><a href="#">All Models</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title">Services</h3>
+        <ul>
+          <li><a href="#">Financing</a></li>
+          <li><a href="#">Insurance</a></li>
+          <li><a href="#">Test Drive Booking</a></li>
+          <li><a href="#">Maintenance & Repair</a></li>
+          <li><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title">Company</h3>
+        <ul>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title">Updates</h3>
+        <div>
+          <small>Version 3.0</small>
+          <p>2025 Electric Models Released</p>
+          <p style="font-size:0.85rem; color:var(--text-muted);">September 5, 2025</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Apex Autos • Sein Lae Lae Hlaine • All rights reserved</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+
+

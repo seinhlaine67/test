@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Apex Autos</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="icons/about.png" />
+  <style>
+    :root {
+      --bg-dark: #0b0f14;
+      --bg-accent: #101624;
+      --gradient: linear-gradient(120deg, #0b3b5a, #8b5cf6, #22d3ee);
+      --text-main: #e9eefc;
+      --text-muted: #aab3c5;
+      --brand: #7cd3ff;
+      --accent2: #22d3ee;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    h1,h2,h3 { margin: 0 0 15px; }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    
+    /* Hero */
+    .hero {
+      background: url("images/default.jpg") no-repeat center/cover;
+      position: relative;
+      text-align: center;
+      padding: 120px 20px;
+      color: white;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s forwards 0.3s;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      background: linear-gradient(90deg, #fff, var(--brand));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .hero p { font-size: 1.2rem; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sections */
+    section { padding: 60px 8%; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2rem;
+      color: var(--brand);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s forwards;
+    }
+
+    /* Timeline / History */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .timeline-item {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-left: 3px solid var(--accent2);
+      border-radius: 6px;
+    }
+    .timeline-item h3 { color: var(--accent2); margin-bottom: 8px; }
+    .timeline-item p { color: var(--text-muted); margin: 0; }
+
+    /* Team */
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .team-member {
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 20px;
+      transition: transform 0.3s;
+    }
+    .team-member:hover { transform: translateY(-5px); }
+    .team-member img {
+      width: 120px;
+      height: 120px;
+      border-radius: 30%;
+      border: 3px solid var(--accent2);
+      margin-bottom: 15px;
+    }
+    .team-member h4 { color: var(--accent2); margin-bottom: 5px; }
+    .team-member p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* Innovation / Sustainability */
+    .innovation {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .innovation-box {
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .innovation-box:hover { transform: translateY(-5px); }
+    .innovation-box h3 { color: var(--accent2); margin-bottom: 10px; }
+    .innovation-box p { color: var(--text-muted); }
+
+    /* Footer */
+    footer {
+      background: var(--bg-accent);
+      padding: 40px 8% 20px;
+      color: var(--text-muted);
+    }
+    footer a { color: var(--text-muted); }
+    footer a:hover { color: var(--accent2); }
+    .footer-container { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-column { flex: 1; min-width: 180px; }
+    .footer-title { color: var(--brand); margin-bottom: 10px; }
+    .footer-bottom { text-align: center; margin-top: 20px; font-size: 0.85rem; }
+
+    /* Responsive */
+    @media (max-width: 768px) { nav ul { flex-direction: column; gap: 10px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar --> 
+<nav id="navbar">
+  <div class="logo">Apex Autos</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="car-sale.html">Car Sale</a></li>
+    <li><a href="new-arrivals.html">New Arrivals</a></li>
+    <li><a href="premium-dealers.html">Premium Dealers</a></li>
+    <li><a href="car-news.html">Car News</a></li>
+    <li><a href="test-drive.html">Test drive</a></li>
+        </ul>
+    </li>
+  </ul>
+</nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>About Apex Autos</h1>
+      <p>Leading the future of luxury and electric vehicles in Myanmar and worldwide.</p>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section>
+    <h2 class="section-title">Our Mission & Vision</h2>
+    <p style="text-align:center; max-width:800px; margin:auto;">Our mission is to redefine automotive luxury while driving sustainable innovation. We aim to create an unmatched customer experience and advance electric mobility globally.</p>
+  </section>
+
+  <!-- Company History -->
+  <section>
+    <h2 class="section-title">Our History</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>1998 – Founded</h3>
+        <p>Apex Autos was established to bring luxury vehicles to Myanmar's growing market.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2005 – Expansion</h3>
+        <p>Opened branches in Yangon, Mandalay, and major cities worldwide.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2018 – Electric Revolution</h3>
+        <p>Introduced electric vehicle models to promote sustainable mobility.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2025 – Innovation Leader</h3>
+        <p>Leading the market with cutting-edge technology and luxury EV experiences.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section>
+    <h2 class="section-title">Meet Our Team</h2>
+    <div class="team">
+      <div class="team-member">
+        <img src="images/sein.jpg" alt="CEO">
+        <h4>Sein Lae Lae Hlaine</h4>
+        <p>Chief Executive Officer</p>
+      </div>
+      <div class="team-member">
+        <img src="images/team2.jpg" alt="CTO">
+        <h4>Aung Min</h4>
+        <p>Chief Technology Officer</p>
+      </div>
+      <div class="team-member">
+        <img src="images/team3.jpg" alt="Marketing Head">
+        <h4>Thida Kyaw</h4>
+        <p>Head of Marketing</p>
+      </div>
+      <div class="team-member">
+        <img src="images/team4.jpg" alt="EV Specialist">
+        <h4>Htet Hlaing</h4>
+        <p>EV Specialist</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Innovation & Sustainability -->
+  <section>
+    <h2 class="section-title">Innovation & Sustainability</h2>
+    <div class="innovation">
+      <div class="innovation-box">
+        <h3>Electric Mobility</h3>
+        <p>We lead in EV technology, reducing carbon footprint while maintaining performance.</p>
+      </div>
+      <div class="innovation-box">
+        <h3>Smart Technology</h3>
+        <p>Integrating AI, IoT, and advanced safety features for a seamless driving experience.</p>
+      </div>
+      <div class="innovation-box">
+        <h3>Customer Experience</h3>
+        <p>Providing personalized services and luxury experiences for every client.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3 class="footer-title cars">Cars</h3>
+        <ul>
+          <li><a href="#">Electric Cars</a></li>
+          <li><a href="#">SUVs & Trucks</a></li>
+          <li><a href="#">Luxury Cars</a></li>
+          <li><a href="#">Sports Cars</a></li>
+          <li><a href="#">All Models</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title services">Services</h3>
+        <ul>
+          <li><a href="#">Financing</a></li>
+          <li><a href="#">Insurance</a></li>
+          <li><a href="#">Test Drive Booking</a></li>
+          <li><a href="#">Maintenance & Repair</a></li>
+          <li><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title company">Company</h3>
+        <ul>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-column updates">
+        <h3 class="footer-title">Updates</h3>
+        <div class="update-card">
+          <small>Version 3.0</small>
+          <p class="update-title">2025 Electric Models Released</p>
+          <p class="update-date">September 5, 2025</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Apex Autos • Sein Lae Lae Hlaine • All rights reserved</p>
+    </div>
+  </footer>
+
+</body>
+</html>

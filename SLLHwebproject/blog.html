@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="icons/blog.png" />
+  <style>
+    /* === Base === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0b0f14, #1a2235);
+      color: #e9eefc;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+
+   
+    /* === Hero === */
+    .blog-hero {
+      position: relative;
+      height: 60vh;
+      background: url("images/car1.jpg") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .blog-hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(10, 15, 30, 0.7);
+    }
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+    .hero-text h1 {
+      font-size: 3rem;
+      color: #7cd3ff;
+      margin-bottom: 1rem;
+      animation: fadeUp 1s ease forwards;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      animation: fadeUp 1.5s ease forwards;
+    }
+
+    /* === Blog Section === */
+    section {
+      padding: 4rem 2rem;
+    }
+    section h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #7cd3ff;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .blog-card {
+      background: #0e1320;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(124, 211, 255, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards;
+    }
+    .blog-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 0 25px #7cd3ff, 0 0 40px #22d3ee;
+    }
+    .blog-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .blog-card .content {
+      padding: 1.5rem;
+    }
+    .blog-card .tag {
+      display: inline-block;
+      background: #22d3ee;
+      color: #0b0f14;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 0.4rem;
+      padding: 0.2rem 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+    .blog-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+      color: #22d3ee;
+    }
+    .blog-card p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .blog-card a.read-more {
+      display: inline-block;
+      color: #8b5cf6;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    .blog-card a.read-more:hover { color: #22d3ee; }
+
+    /* === Footer === */
+    footer {
+      background: #0e1320;
+      color: #94a3b8;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* === Animations === */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .blog-card:nth-child(1) { animation-delay: 0.2s; }
+    .blog-card:nth-child(2) { animation-delay: 0.4s; }
+    .blog-card:nth-child(3) { animation-delay: 0.6s; }
+    .blog-card:nth-child(4) { animation-delay: 0.8s; }
+    .blog-card:nth-child(5) { animation-delay: 1s; }
+    .blog-card:nth-child(6) { animation-delay: 1.2s; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar --> 
+<nav id="navbar">
+  <div class="logo">Apex Autos</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="car-sale.html">Car Sale</a></li>
+    <li><a href="new-arrivals.html">New Arrivals</a></li>
+    <li><a href="premium-dealers.html">Premium Dealers</a></li>
+    <li><a href="car-news.html">Car News</a></li>
+    <li><a href="test-drive.html">Test drive</a></li>
+        </ul>
+    </li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<header class="blog-hero">
+  <div class="hero-text">
+    <h1>Car Insights & News</h1>
+    <p>Stay ahead with the latest updates, reviews, and auto trends.</p>
+  </div>
+</header>
+
+<!-- Blog Section -->
+<section>
+  <h2>Latest Articles</h2>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <img src="images/blog1.jpg" alt="EV Revolution">
+      <div class="content">
+        <span class="tag">Technology</span>
+        <h3>The Rise of Electric Vehicles</h3>
+        <p>Electric cars are taking over the streets. Discover what makes them the future of transportation.</p>
+        <a href="#" class="read-more">Read More →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="images/blog2.jpg" alt="Car Review">
+      <div class="content">
+        <span class="tag">Review</span>
+        <h3>Top 5 Sports Cars of 2025</h3>
+        <p>We compare the best sports cars that dominate both the track and the road this year.</p>
+        <a href="#" class="read-more">Read More →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="images/blog3.jpg" alt="Hybrid Cars">
+      <div class="content">
+        <span class="tag">Tips</span>
+        <h3>Should You Buy a Hybrid?</h3>
+        <p>Explore the benefits and downsides of owning a hybrid in 2025.</p>
+        <a href="#" class="read-more">Read More →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="images/blog4.jpg" alt="SUV Trends">
+      <div class="content">
+        <span class="tag">News</span>
+        <h3>Why SUVs Are More Popular Than Ever</h3>
+        <p>SUVs continue to lead sales worldwide. Find out why families love them.</p>
+        <a href="#" class="read-more">Read More →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="images/blog5.jpg" alt="Luxury Cars">
+      <div class="content">
+        <span class="tag">Luxury</span>
+        <h3>2025’s Most Luxurious Cars</h3>
+        <p>From interiors to performance, these cars define the meaning of luxury driving.</p>
+        <a href="#" class="read-more">Read More →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="images/blog6.jpg" alt="Maintenance Tips">
+      <div class="content">
+        <span class="tag">Tips</span>
+        <h3>10 Car Maintenance Hacks</h3>
+        <p>Save time, money, and keep your car in perfect shape with these simple tricks.</p>
+        <a href="#" class="read-more">Read More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3 class="footer-title cars">Cars</h3>
+        <ul>
+          <li><a href="#">Electric Cars</a></li>
+          <li><a href="#">SUVs & Trucks</a></li>
+          <li><a href="#">Luxury Cars</a></li>
+          <li><a href="#">Sports Cars</a></li>
+          <li><a href="#">All Models</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title services">Services</h3>
+        <ul>
+          <li><a href="#">Financing</a></li>
+          <li><a href="#">Insurance</a></li>
+          <li><a href="#">Test Drive Booking</a></li>
+          <li><a href="#">Maintenance & Repair</a></li>
+          <li><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title company">Company</h3>
+        <ul>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-column updates">
+        <h3 class="footer-title">Updates</h3>
+        <div class="update-card">
+          <small>Version 3.0</small>
+          <p class="update-title">2025 Electric Models Released</p>
+          <p class="update-date">September 5, 2025</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Apex Autos • Sein Lae Lae Hlaine • All rights reserved</p>
+    </div>
+  </footer>
+
+</body>
+</html>
